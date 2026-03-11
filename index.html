@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Henk's European Deli & Black Forest Bakery | A Little Bit of Amsterdam in Dallas</title>
+    <meta name="description" content="Henk's European Deli & Black Forest Bakery - Serving authentic Dutch & German cuisine to Dallas for over 50 years. European-style cakes, gourmet sandwiches, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@200;400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            /* Henk's brand — European warmth palette */
+            --deep-navy: #1a1832;
+            --rich-purple: #3d2b7a;
+            --warm-orange: #e8850c;
+            --golden-amber: #d4930d;
+            --cream: #faf6ee;
+            --warm-white: #fefcf7;
+            --dark-text: #1c1a28;
+            --muted-text: #6b6580;
+            --soft-border: rgba(61, 43, 122, 0.12);
+            --card-bg: rgba(255, 255, 255, 0.85);
+
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 400;
+            color: var(--dark-text);
+            background: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== NOISE TEXTURE OVERLAY ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: var(--deep-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 10px 20px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            background: var(--warm-white);
+            border-bottom: 1px solid var(--soft-border);
+            padding: 18px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .nav-windmill {
+            font-size: 1.8rem;
+        }
+        .nav-name {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: var(--deep-navy);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        .nav-name span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+            color: var(--warm-orange);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--dark-text);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--warm-orange); }
+        .nav-phone {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--warm-orange);
+            text-decoration: none;
+        }
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--deep-navy);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(ellipse at 30% 20%, rgba(232, 133, 12, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(61, 43, 122, 0.1) 0%, transparent 50%),
+                var(--cream);
+            overflow: hidden;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--deep-navy);
+            color: var(--cream);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--warm-orange);
+            border-radius: 50%;
+        }
+        .hero h1 {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--deep-navy);
+            margin-bottom: 20px;
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--warm-orange);
+        }
+        .hero-desc {
+            font-weight: 200;
+            font-size: 1.15rem;
+            color: var(--muted-text);
+            line-height: 1.7;
+            margin-bottom: 36px;
+            max-width: 480px;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--warm-orange);
+            color: white;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 16px 36px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s var(--ease), box-shadow 0.3s;
+            letter-spacing: 0.02em;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(232, 133, 12, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--deep-navy);
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 16px 36px;
+            border: 2px solid var(--deep-navy);
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s var(--ease);
+            letter-spacing: 0.02em;
+        }
+        .btn-outline:hover {
+            background: var(--deep-navy);
+            color: var(--cream);
+        }
+        .hero-images {
+            position: relative;
+            height: 520px;
+        }
+        .hero-img-main {
+            position: absolute;
+            width: 380px;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 16px;
+            top: 0;
+            right: 40px;
+            box-shadow: 0 30px 60px rgba(26, 24, 50, 0.15);
+        }
+        .hero-img-accent {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+            bottom: 0;
+            left: 0;
+            box-shadow: 0 20px 40px rgba(26, 24, 50, 0.12);
+            border: 4px solid var(--warm-white);
+        }
+        .hero-float-card {
+            position: absolute;
+            background: white;
+            border-radius: 12px;
+            padding: 16px 22px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            bottom: 60px;
+            right: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hero-float-card .stars { color: var(--warm-orange); font-size: 1rem; }
+        .hero-float-card .rating-text {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--deep-navy);
+        }
+        .hero-float-card .rating-sub {
+            font-size: 0.7rem;
+            color: var(--muted-text);
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            background: var(--deep-navy);
+            padding: 50px 40px;
+        }
+        .stats-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 2.5rem;
+            color: var(--warm-orange);
+            letter-spacing: -0.02em;
+        }
+        .stat-item p {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: rgba(250, 246, 238, 0.6);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            padding: 100px 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--warm-orange);
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--deep-navy);
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+        .section-desc {
+            font-weight: 200;
+            font-size: 1.1rem;
+            color: var(--muted-text);
+            max-width: 560px;
+            line-height: 1.7;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 50px;
+        }
+        .about-image {
+            position: relative;
+        }
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+        .about-image .yr-badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: var(--warm-orange);
+            color: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            box-shadow: 0 10px 30px rgba(232, 133, 12, 0.4);
+        }
+        .yr-badge .yr-num {
+            font-weight: 900;
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+        .yr-badge .yr-text {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .about-text h3 {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: var(--deep-navy);
+            margin: 24px 0 16px;
+        }
+        .about-text p {
+            color: var(--muted-text);
+            font-weight: 200;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        /* ===== MENU HIGHLIGHTS ===== */
+        .menu-bg {
+            background:
+                radial-gradient(ellipse at 70% 30%, rgba(61, 43, 122, 0.06) 0%, transparent 50%),
+                var(--warm-white);
+            padding: 100px 0;
+        }
+        .menu-categories {
+            display: flex;
+            gap: 12px;
+            margin: 40px 0 50px;
+            flex-wrap: wrap;
+        }
+        .menu-cat-btn {
+            padding: 10px 24px;
+            border: 2px solid var(--soft-border);
+            border-radius: 30px;
+            background: white;
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--muted-text);
+        }
+        .menu-cat-btn.active, .menu-cat-btn:hover {
+            background: var(--deep-navy);
+            color: white;
+            border-color: var(--deep-navy);
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .menu-card {
+            background: var(--card-bg);
+            border: 1px solid var(--soft-border);
+            border-radius: 12px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s var(--ease), box-shadow 0.3s;
+        }
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(26, 24, 50, 0.08);
+        }
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        .menu-card h4 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--deep-navy);
+        }
+        .menu-price {
+            font-family: var(--font-mono);
+            font-weight: 400;
+            font-size: 0.95rem;
+            color: var(--warm-orange);
+            white-space: nowrap;
+        }
+        .menu-card p {
+            font-size: 0.88rem;
+            color: var(--muted-text);
+            font-weight: 200;
+            line-height: 1.6;
+        }
+        .menu-card .origin-tag {
+            display: inline-block;
+            margin-top: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--rich-purple);
+            background: rgba(61, 43, 122, 0.08);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        /* ===== BAKERY / CAKES ===== */
+        .bakery-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 50px;
+        }
+        .cake-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--soft-border);
+            transition: transform 0.3s var(--ease), box-shadow 0.3s;
+        }
+        .cake-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px rgba(26, 24, 50, 0.1);
+        }
+        .cake-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .cake-img .cake-badge {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(26, 24, 50, 0.85);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+        }
+        .cake-info {
+            padding: 24px;
+        }
+        .cake-info h4 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--deep-navy);
+            margin-bottom: 8px;
+        }
+        .cake-info p {
+            font-size: 0.85rem;
+            color: var(--muted-text);
+            font-weight: 200;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+        .cake-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cake-starts {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--muted-text);
+            letter-spacing: 0.05em;
+        }
+        .cake-price-main {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--warm-orange);
+        }
+
+        /* ===== WEDDING SECTION ===== */
+        .wedding-section {
+            background: var(--deep-navy);
+            padding: 100px 40px;
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+        .wedding-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(232, 133, 12, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(61, 43, 122, 0.3) 0%, transparent 50%);
+        }
+        .wedding-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .wedding-section .section-label { color: var(--golden-amber); }
+        .wedding-section .section-title { color: var(--cream); }
+        .wedding-section .section-desc { color: rgba(250, 246, 238, 0.7); }
+        .wedding-tiers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 50px;
+        }
+        .tier-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 36px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        .tier-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-4px);
+        }
+        .tier-card h4 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--golden-amber);
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+        .tier-card .servings {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: rgba(250, 246, 238, 0.5);
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+        }
+        .tier-card p {
+            color: rgba(250, 246, 238, 0.7);
+            font-weight: 200;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ===== CATERING ===== */
+        .catering-banner {
+            background:
+                linear-gradient(135deg, var(--rich-purple) 0%, var(--deep-navy) 100%);
+            padding: 80px 40px;
+            text-align: center;
+            color: var(--cream);
+            position: relative;
+        }
+        .catering-banner h2 {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+        }
+        .catering-banner p {
+            font-weight: 200;
+            font-size: 1.1rem;
+            color: rgba(250, 246, 238, 0.75);
+            margin-bottom: 30px;
+        }
+        .catering-banner .btn-primary {
+            background: var(--warm-orange);
+        }
+
+        /* ===== HOURS & LOCATION ===== */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 50px;
+            align-items: start;
+        }
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .hours-table tr {
+            border-bottom: 1px solid var(--soft-border);
+        }
+        .hours-table td {
+            padding: 14px 0;
+            font-size: 0.95rem;
+        }
+        .hours-table td:first-child {
+            font-weight: 500;
+            color: var(--deep-navy);
+        }
+        .hours-table td:last-child {
+            text-align: right;
+            color: var(--muted-text);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+        .hours-table tr.today {
+            background: rgba(232, 133, 12, 0.08);
+            border-radius: 8px;
+        }
+        .hours-table tr.today td:first-child::before {
+            content: '●';
+            color: var(--warm-orange);
+            margin-right: 8px;
+            font-size: 0.6rem;
+        }
+        .map-placeholder {
+            background: var(--deep-navy);
+            border-radius: 16px;
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .map-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(rgba(26, 24, 50, 0.85), rgba(26, 24, 50, 0.85)),
+                url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .map-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .map-content .map-pin { font-size: 2rem; margin-bottom: 8px; }
+        .map-content h4 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+        .map-content p {
+            font-weight: 200;
+            font-size: 0.9rem;
+            color: rgba(250, 246, 238, 0.7);
+            margin-bottom: 16px;
+        }
+        .map-content a {
+            color: var(--warm-orange);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews-bg {
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(232, 133, 12, 0.08) 0%, transparent 50%),
+                var(--warm-white);
+            padding: 100px 0;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 50px;
+        }
+        .review-card {
+            background: white;
+            border-radius: 14px;
+            padding: 32px;
+            border: 1px solid var(--soft-border);
+        }
+        .review-stars {
+            color: var(--warm-orange);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+        .review-text {
+            font-size: 0.92rem;
+            color: var(--dark-text);
+            font-weight: 200;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+        .review-author {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--deep-navy);
+        }
+        .review-source {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--muted-text);
+            letter-spacing: 0.06em;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: var(--warm-orange);
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.15) 0%, transparent 60%);
+        }
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .cta-section p {
+            font-weight: 200;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .cta-section .btn-white {
+            background: white;
+            color: var(--warm-orange);
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s var(--ease);
+            position: relative;
+        }
+        .cta-section .btn-white:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--deep-navy);
+            padding: 60px 40px 30px;
+            color: rgba(250, 246, 238, 0.6);
+        }
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+        .footer-brand h3 {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--cream);
+            margin-bottom: 12px;
+        }
+        .footer-brand p {
+            font-weight: 200;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            max-width: 300px;
+        }
+        .footer h4 {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--cream);
+            margin-bottom: 16px;
+        }
+        .footer ul {
+            list-style: none;
+        }
+        .footer li {
+            margin-bottom: 10px;
+        }
+        .footer a {
+            color: rgba(250, 246, 238, 0.6);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 200;
+            transition: color 0.3s;
+        }
+        .footer a:hover { color: var(--warm-orange); }
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(250, 246, 238, 0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-desc { margin-left: auto; margin-right: auto; }
+            .hero-ctas { justify-content: center; }
+            .hero-images { display: none; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid { grid-template-columns: 1fr; }
+            .bakery-showcase { grid-template-columns: 1fr; }
+            .wedding-tiers { grid-template-columns: 1fr; }
+            .location-grid { grid-template-columns: 1fr; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+            .stat-item h3 { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        5811 Blackwell Street &bull; Dallas, TX 75234 &bull; Serving Dallas Since 1974
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-windmill">&#9876;</span>
+            <div class="nav-name">
+                Henk's
+                <span>European Deli & Black Forest Bakery</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#bakery">Bakery</a></li>
+            <li><a href="#weddings">Weddings</a></li>
+            <li><a href="#hours">Hours</a></li>
+        </ul>
+        <a href="tel:2149879090" class="nav-phone">214.987.9090</a>
+        <button class="mobile-toggle" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'">&#9776;</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-grid">
+            <div>
+                <div class="hero-badge fade-in stagger-1">Established 1974</div>
+                <h1 class="fade-in stagger-2">A Little Bit of <em>Amsterdam</em> in Dallas</h1>
+                <p class="hero-desc fade-in stagger-3">Experience authentic Dutch & German cuisine, handcrafted European-style cakes, and the warmth of a family tradition spanning over 50 years.</p>
+                <div class="hero-ctas fade-in stagger-4">
+                    <a href="#menu" class="btn-primary">View Our Menu</a>
+                    <a href="#bakery" class="btn-outline">Order a Cake</a>
+                </div>
+            </div>
+            <div class="hero-images fade-in stagger-3">
+                <img class="hero-img-main" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80" alt="European Black Forest Cake">
+                <img class="hero-img-accent" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80" alt="Fresh European Pastries">
+                <div class="hero-float-card">
+                    <div>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <div class="rating-text">536+ Reviews</div>
+                        <div class="rating-sub">on Yelp & TripAdvisor</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-item fade-in stagger-1">
+                <h3>50+</h3>
+                <p>Years Serving Dallas</p>
+            </div>
+            <div class="stat-item fade-in stagger-2">
+                <h3>536</h3>
+                <p>Yelp Reviews</p>
+            </div>
+            <div class="stat-item fade-in stagger-3">
+                <h3>9</h3>
+                <p>Signature Cake Flavors</p>
+            </div>
+            <div class="stat-item fade-in stagger-4">
+                <h3>4.3&#9733;</h3>
+                <p>TripAdvisor Rating</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="section-label fade-in">Our Story</div>
+        <div class="section-title fade-in stagger-1">A European Tradition<br>in the Heart of Texas</div>
+        <div class="about-grid">
+            <div class="about-image fade-in stagger-2">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038024a?w=600&q=80" alt="European Deli Interior">
+                <div class="yr-badge">
+                    <span class="yr-num">50+</span>
+                    <span class="yr-text">Years</span>
+                </div>
+            </div>
+            <div class="about-text fade-in stagger-3">
+                <h3>Peace &middot; Love &middot; Happiness</h3>
+                <p>Since 1974, Henk's European Deli & Black Forest Bakery has been bringing the flavors of Amsterdam, Munich, and beyond to Dallas. What started as a small European deli has grown into a beloved community institution.</p>
+                <p>Our menu celebrates the rich culinary heritage of the Netherlands, Germany, Poland, and Hungary. Every dish is prepared with traditional recipes and the freshest ingredients, from our famous Black Forest Cake to our authentic Wiener Schnitzel.</p>
+                <p>Whether you're joining us for a Dutch Breakfast, a hearty German lunch plate, or picking up a custom cake for your special occasion, you'll experience the warmth and authenticity that has kept Dallas coming back for over five decades.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <div class="menu-bg" id="menu">
+        <div class="section" style="padding-top: 0; padding-bottom: 0;">
+            <div class="section-label fade-in">Our Menu</div>
+            <div class="section-title fade-in stagger-1">Taste of Europe</div>
+            <div class="section-desc fade-in stagger-2">From Dutch breakfasts to German lunch plates, every dish tells a story of European tradition.</div>
+
+            <div class="menu-categories fade-in stagger-3">
+                <button class="menu-cat-btn active" onclick="showMenu('breakfast')">Breakfast</button>
+                <button class="menu-cat-btn" onclick="showMenu('lunch')">Lunch</button>
+                <button class="menu-cat-btn" onclick="showMenu('brunch')">Sunday Brunch</button>
+            </div>
+
+            <!-- BREAKFAST MENU -->
+            <div class="menu-grid" id="menu-breakfast">
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Dutch Breakfast (Uitsmyter)</h4>
+                        <span class="menu-price">$8.95</span>
+                    </div>
+                    <p>2 eggs served on top of Dutch ham and toast with sliced tomatoes</p>
+                    <span class="origin-tag">The Netherlands</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>German Breakfast (Kassler)</h4>
+                        <span class="menu-price">$12.50</span>
+                    </div>
+                    <p>2 eggs, smoked pork loin, hash browns or grits, and toast or biscuits</p>
+                    <span class="origin-tag">Germany</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Polish Breakfast</h4>
+                        <span class="menu-price">$12.50</span>
+                    </div>
+                    <p>2 eggs, polish sausage or bratwurst, hash browns or grits, toast or biscuits</p>
+                    <span class="origin-tag">Poland</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Chicken Schnitzel Breakfast</h4>
+                        <span class="menu-price">$13.50</span>
+                    </div>
+                    <p>2 eggs with crispy schnitzel, hash browns or grits, toast or biscuits</p>
+                    <span class="origin-tag">Austria</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Luxembourg Omelette</h4>
+                        <span class="menu-price">$12.95</span>
+                    </div>
+                    <p>3 egg omelette with bacon, ham, sausage, and cheese. Served with hash browns</p>
+                    <span class="origin-tag">Luxembourg</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Bavarian Omelette</h4>
+                        <span class="menu-price">$12.95</span>
+                    </div>
+                    <p>3 egg omelette with curry spiced beef, bell peppers, and onions</p>
+                    <span class="origin-tag">Bavaria</span>
+                </div>
+            </div>
+
+            <!-- LUNCH MENU -->
+            <div class="menu-grid" id="menu-lunch" style="display:none;">
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Wiener Schnitzel</h4>
+                        <span class="menu-price">$11.95</span>
+                    </div>
+                    <p>Breaded and pan-fried cutlet served with German potato salad and sauerkraut</p>
+                    <span class="origin-tag">Austria</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Reuben Sandwich</h4>
+                        <span class="menu-price">$10.50</span>
+                    </div>
+                    <p>Classic grilled reuben with corned beef, Swiss cheese, sauerkraut on rye</p>
+                    <span class="origin-tag">Classic Deli</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Hot Amsterdam</h4>
+                        <span class="menu-price">$9.95</span>
+                    </div>
+                    <p>House specialty grilled sandwich on European-style bread</p>
+                    <span class="origin-tag">The Netherlands</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Europa Club</h4>
+                        <span class="menu-price">$12.75</span>
+                    </div>
+                    <p>Triple-decker club sandwich with European deli meats and fresh toppings</p>
+                    <span class="origin-tag">House Special</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Bratwurst Plate</h4>
+                        <span class="menu-price">$9.95</span>
+                    </div>
+                    <p>Authentic bratwurst served with German potato salad and sauerkraut</p>
+                    <span class="origin-tag">Germany</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Chicken Schnitzel Sandwich</h4>
+                        <span class="menu-price">$12.50</span>
+                    </div>
+                    <p>Crispy breaded chicken cutlet on a bun with fresh toppings and chips</p>
+                    <span class="origin-tag">Austria</span>
+                </div>
+            </div>
+
+            <!-- BRUNCH MENU -->
+            <div class="menu-grid" id="menu-brunch" style="display:none;">
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Black Forest Chicken & Waffles</h4>
+                        <span class="menu-price">$13.95</span>
+                    </div>
+                    <p>Dutch waffles with breaded chicken, egg, and a side</p>
+                    <span class="origin-tag">House Signature</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Cheese Blintzes</h4>
+                        <span class="menu-price">$8.95</span>
+                    </div>
+                    <p>2 blintzes with sour cream or apple sauce. Add blueberries for $0.95</p>
+                    <span class="origin-tag">Eastern Europe</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Crepes</h4>
+                        <span class="menu-price">$9.75</span>
+                    </div>
+                    <p>6 thin crepes topped with fresh strawberries or blueberries</p>
+                    <span class="origin-tag">France</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Wiener Schnitzel Plate</h4>
+                        <span class="menu-price">$12.95</span>
+                    </div>
+                    <p>Crispy schnitzel with two sides of your choice</p>
+                    <span class="origin-tag">Austria</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>German Sausage Plate</h4>
+                        <span class="menu-price">$12.95</span>
+                    </div>
+                    <p>Assorted German sausages with two sides of your choice</p>
+                    <span class="origin-tag">Germany</span>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-header">
+                        <h4>Leberkase</h4>
+                        <span class="menu-price">$11.95</span>
+                    </div>
+                    <p>Traditional Bavarian meatloaf served with two sides</p>
+                    <span class="origin-tag">Bavaria</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BAKERY -->
+    <section class="section" id="bakery">
+        <div class="section-label fade-in">Our Bakery</div>
+        <div class="section-title fade-in stagger-1">European-Style Cakes<br>Baked with Tradition</div>
+        <div class="section-desc fade-in stagger-2">Nine signature flavors, handcrafted with fresh ingredients. From intimate gatherings to grand celebrations.</div>
+
+        <div class="bakery-showcase">
+            <div class="cake-card fade-in stagger-1">
+                <div class="cake-img" style="background-image: url('https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=500&q=80');">
+                    <span class="cake-badge">Most Popular</span>
+                </div>
+                <div class="cake-info">
+                    <h4>Cherry Black Forest</h4>
+                    <p>Chocolate cake with fresh whipped cream, dark cherries, and chocolate shavings</p>
+                    <div class="cake-price-row">
+                        <span class="cake-starts">Starting from</span>
+                        <span class="cake-price-main">$39</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cake-card fade-in stagger-2">
+                <div class="cake-img" style="background-image: url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80');">
+                    <span class="cake-badge">Chef's Pick</span>
+                </div>
+                <div class="cake-info">
+                    <h4>Swiss Madrisa</h4>
+                    <p>Yellow sponge cake with strawberries, peaches, kiwi, pineapple, almonds & fresh whipped cream</p>
+                    <div class="cake-price-row">
+                        <span class="cake-starts">Starting from</span>
+                        <span class="cake-price-main">$39</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cake-card fade-in stagger-3">
+                <div class="cake-img" style="background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80');">
+                    <span class="cake-badge">Chocolate Lover</span>
+                </div>
+                <div class="cake-info">
+                    <h4>Chocolate Amaretto</h4>
+                    <p>Chocolate cake filled with chocolate buttercream, Amaretto liqueur & chocolate shavings</p>
+                    <div class="cake-price-row">
+                        <span class="cake-starts">Starting from</span>
+                        <span class="cake-price-main">$39</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;" class="fade-in">
+            <p style="color: var(--muted-text); font-weight: 200; margin-bottom: 12px;">
+                Also available: Strawberry Cream &bull; Hazelnut Buttercream &bull; Chocolate Raspberry &bull; Chocolate Strawberry Cream &bull; Chocolate Mousse &bull; Mocha Buttercream
+            </p>
+            <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-text);">
+                6" from $29 &bull; 8" from $39 &bull; 10" from $49 &bull; 12" from $69 &bull; Sheet cakes from $49
+            </p>
+        </div>
+    </section>
+
+    <!-- WEDDINGS -->
+    <section class="wedding-section" id="weddings">
+        <div class="wedding-inner">
+            <div class="section-label fade-in">Wedding Cakes</div>
+            <div class="section-title fade-in stagger-1">Your Perfect Day Deserves<br>a Perfect Cake</div>
+            <div class="section-desc fade-in stagger-2">Multi-tiered European-style wedding cakes, customized to your vision. From elegant 2-tier creations to grand 5-tier masterpieces.</div>
+
+            <div class="wedding-tiers">
+                <div class="tier-card fade-in stagger-1">
+                    <h4>2-Tier Cakes</h4>
+                    <div class="servings">40 &ndash; 90 servings</div>
+                    <p>Perfect for intimate gatherings and smaller celebrations. Available in all 9 signature flavors with custom decorations.</p>
+                </div>
+                <div class="tier-card fade-in stagger-2">
+                    <h4>3-Tier Cakes</h4>
+                    <div class="servings">75 &ndash; 135 servings</div>
+                    <p>Our most popular wedding choice. Mix and match flavors across tiers for a unique tasting experience.</p>
+                </div>
+                <div class="tier-card fade-in stagger-3">
+                    <h4>4 &amp; 5-Tier Cakes</h4>
+                    <div class="servings">160 &ndash; 275 servings</div>
+                    <p>Grand showpieces for your biggest celebration. Multiple tier configurations available to match your guest count.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATERING BANNER -->
+    <div class="catering-banner">
+        <h2 class="fade-in">Oktoberfest Catering &amp; More</h2>
+        <p class="fade-in stagger-1">Bring the authentic European experience to your next event. From corporate gatherings to private celebrations.</p>
+        <a href="tel:2149879090" class="btn-primary fade-in stagger-2">Call to Inquire</a>
+    </div>
+
+    <!-- HOURS & LOCATION -->
+    <section class="section" id="hours">
+        <div class="section-label fade-in">Visit Us</div>
+        <div class="section-title fade-in stagger-1">Hours &amp; Location</div>
+
+        <div class="location-grid">
+            <div class="fade-in stagger-2">
+                <table class="hours-table">
+                    <tr>
+                        <td>Monday</td>
+                        <td>9:00 AM &ndash; 5:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Tuesday</td>
+                        <td>8:00 AM &ndash; 3:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>8:00 AM &ndash; 3:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Thursday</td>
+                        <td>8:00 AM &ndash; 3:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Friday</td>
+                        <td>8:00 AM &ndash; 4:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Saturday</td>
+                        <td>8:00 AM &ndash; 4:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Sunday</td>
+                        <td>10:00 AM &ndash; 2:00 PM</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 24px; font-size: 0.85rem; color: var(--muted-text);">
+                    <strong style="color: var(--deep-navy);">Sunday Brunch</strong> served 10am &ndash; 2pm with a special menu featuring our famous Black Forest Chicken &amp; Waffles.
+                </p>
+            </div>
+            <div class="map-placeholder fade-in stagger-3">
+                <div class="map-content">
+                    <div class="map-pin">&#128205;</div>
+                    <h4>5811 Blackwell Street</h4>
+                    <p>Dallas, TX 75234</p>
+                    <a href="https://maps.google.com/?q=5811+Blackwell+St+Dallas+TX+75234" target="_blank">Get Directions &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <div class="reviews-bg">
+        <div class="section" style="padding-top: 0; padding-bottom: 0;">
+            <div class="section-label fade-in">What People Say</div>
+            <div class="section-title fade-in stagger-1">Loved by Dallas<br>for 50+ Years</div>
+
+            <div class="reviews-grid">
+                <div class="review-card fade-in stagger-1">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">"The Black Forest cake here is unreal. It's the real deal, not the American version. Been coming here for years and it never disappoints."</p>
+                    <div class="review-author">Dallas Local</div>
+                    <div class="review-source">Yelp Review</div>
+                </div>
+                <div class="review-card fade-in stagger-2">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">"Best German food in Dallas, hands down. The Wiener Schnitzel and bratwurst take me straight back to Munich. Authentic and delicious."</p>
+                    <div class="review-author">Food Enthusiast</div>
+                    <div class="review-source">TripAdvisor Review</div>
+                </div>
+                <div class="review-card fade-in stagger-3">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">"We ordered our wedding cake from Henk's and it was absolutely stunning. The Swiss Madrisa was a showstopper. Our guests couldn't stop talking about it."</p>
+                    <div class="review-author">Happy Couple</div>
+                    <div class="review-source">Google Review</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+        <h2 class="fade-in">Ready to Taste Europe?</h2>
+        <p class="fade-in stagger-1">Call us to place a cake order, book catering, or just stop by for the best European food in Dallas.</p>
+        <a href="tel:2149879090" class="btn-white fade-in stagger-2">Call 214.987.9090</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>&#9876; Henk's</h3>
+                <p>European Deli & Black Forest Bakery. A little bit of Amsterdam in Dallas since 1974. Peace &middot; Love &middot; Happiness.</p>
+            </div>
+            <div>
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="#menu">Breakfast</a></li>
+                    <li><a href="#menu">Lunch</a></li>
+                    <li><a href="#menu">Sunday Brunch</a></li>
+                    <li><a href="#bakery">Bakery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#bakery">Custom Cakes</a></li>
+                    <li><a href="#weddings">Wedding Cakes</a></li>
+                    <li><a href="tel:2149879090">Catering</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:2149879090">214.987.9090</a></li>
+                    <li><a href="https://maps.google.com/?q=5811+Blackwell+St+Dallas+TX+75234">5811 Blackwell St</a></li>
+                    <li><a href="#">Dallas, TX 75234</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Henk's European Deli & Black Forest Bakery</span>
+            <span>Website crafted with care</span>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Menu tab switching
+        function showMenu(tab) {
+            document.querySelectorAll('[id^="menu-"]').forEach(el => el.style.display = 'none');
+            document.getElementById('menu-' + tab).style.display = 'grid';
+            document.querySelectorAll('.menu-cat-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Re-trigger animations for newly visible cards
+            document.querySelectorAll('#menu-' + tab + ' .fade-in').forEach(el => {
+                el.classList.remove('visible');
+                setTimeout(() => observer.observe(el), 50);
+            });
+        }
+
+        // Highlight today's hours
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const today = days[new Date().getDay()];
+        document.querySelectorAll('.hours-table tr').forEach(row => {
+            if (row.querySelector('td') && row.querySelector('td').textContent.trim() === today) {
+                row.classList.add('today');
+            }
+        });
+    </script>
+
+</body>
+</html>
